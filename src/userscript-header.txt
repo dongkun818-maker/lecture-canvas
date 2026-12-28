@@ -1,0 +1,15 @@
+// ==UserScript==
+// @name         lecture-canvas
+// @description  在网课视频上盖一层透明画布，边看边写
+// @version      {{VERSION}}
+// @license      MIT
+// @match        https://*.bilibili.com/*
+// @match        https://*.youtube.com/*
+// @noframes
+// @run-at       document-end
+// @inject-into  content
+// @grant        GM.getValue
+// @grant        GM.setValue
+// @grant        GM.deleteValue
+// @grant        GM.listValues
+// ==/UserScript==
