@@ -131,7 +131,7 @@ Please do not upload course videos, screenshots of problems or secrets when you 
 
 Author: [dongkun818-maker](https://github.com/dongkun818-maker)
 
-The code and documentation were written with the help of AI (Claude). The author set the requirements and did testing. There has been no independent security review.
+There has been no independent security review.
 
 ## License
 
