@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 和 YouTube 一样开启 Trusted Types，检查画布代码不会被拦截。 -->
+  <meta http-equiv="Content-Security-Policy" content="require-trusted-types-for 'script'">
+  <title>lecture-canvas 本地测试页</title>
+</head>
+<body style="height: 3000px; font-family: sans-serif;">
+  <h1>lecture-canvas 本地测试页</h1>
+  <!-- 模拟播放器：点击会切换播放/暂停，双击会切换全屏。 -->
+  <div id="fake-player" style="position: relative; width: 600px; height: 300px; background: #cccccc;">
+    <!-- 用代码生成的测试视频，左右有黑边，用来检查截图和笔迹是否对齐。 -->
+    <video id="test-video" muted playsinline style="position: absolute; left: 0; top: 0; width: 600px; height: 300px; background: #000000; opacity: 0.5;"></video>
+    <p id="player-state"></p>
+    <p id="page-events"></p>
+  </div>
+  <p><input id="test-input" placeholder="在这里测试打字"></p>
+  <script>
+    let isPlaying = true;
+    let doubleClickCount = 0;
+    const receivedEvents = [];
+    const fakePlayer = document.getElementById("fake-player");
+
+    function showState() {
+      document.getElementById("player-state").textContent =
+        "正在播放：" + isPlaying + "，双击次数：" + doubleClickCount;
+      document.getElementById("page-events").textContent =
+        "网页收到的事件：" + receivedEvents.slice(-12).join(", ");
+    }
+
+    fakePlayer.addEventListener("click", function handlePlayerClick() {
+      isPlaying = isPlaying === false;
+      showState();
+    });
+    fakePlayer.addEventListener("dblclick", function handlePlayerDoubleClick() {
+      doubleClickCount += 1;
+      showState();
+    });
+
+    // 记录网页实际收到了哪些事件（在 document 上监听，类似真实网站）。
+    const eventNames = [
+      "pointerdown", "pointerup", "mousedown", "mouseup", "click", "dblclick",
+      "touchstart", "touchmove", "touchend", "keydown", "keyup"
+    ];
+    for (const eventName of eventNames) {
+      document.addEventListener(eventName, function recordEvent(event) {
+        if (event.key !== undefined) {
+          receivedEvents.push(eventName + ":" + event.key);
+        } else {
+          receivedEvents.push(eventName);
+        }
+        showState();
+      });
+    }
+    showState();
+
+    // 生成 640x360 的测试视频：蓝色背景，四个角有白色方块。
+    const videoSource = document.createElement("canvas");
+    videoSource.width = 640;
+    videoSource.height = 360;
+    const videoContext = videoSource.getContext("2d");
+    function drawTestFrame() {
+      videoContext.fillStyle = "#1040c0";
+      videoContext.fillRect(0, 0, 640, 360);
+      videoContext.fillStyle = "#ffffff";
+      videoContext.fillRect(0, 0, 40, 40);
+      videoContext.fillRect(600, 0, 40, 40);
+      videoContext.fillRect(0, 320, 40, 40);
+      videoContext.fillRect(600, 320, 40, 40);
+    }
+    drawTestFrame();
+    setInterval(drawTestFrame, 100);
+    const testVideo = document.getElementById("test-video");
+    testVideo.srcObject = videoSource.captureStream(10);
+    testVideo.play();
+  </script>
+  <script src="../src/styles.js"></script>
+  <script src="../src/shared.js"></script>
+  <script src="../src/storage.js"></script>
+  <script src="../src/video.js"></script>
+  <script src="../src/screenshot.js"></script>
+  <script src="../src/export.js"></script>
+  <script src="../src/backup.js"></script>
+  <script src="../src/prompts.js"></script>
+  <script src="../src/notebook.js"></script>
+  <script src="../src/curtain.js"></script>
+  <script src="../src/toolbar.js"></script>
+  <script src="../src/canvas-core.js"></script>
+</body>
+</html>
