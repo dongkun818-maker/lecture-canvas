@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "lecture-canvas",
+  "version": "0.10.0",
+  "description": "在网课视频上盖一层透明画布，边看边写",
+  "permissions": ["storage", "unlimitedStorage"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "打开题目本" },
+  "content_scripts": [
+    {
+      "matches": ["https://*.bilibili.com/*", "https://*.youtube.com/*"],
+      "js": [
+        "styles.js",
+        "shared.js",
+        "storage.js",
+        "video.js",
+        "screenshot.js",
+        "export.js",
+        "backup.js",
+        "prompts.js",
+        "notebook.js",
+        "curtain.js",
+        "toolbar.js",
+        "canvas-core.js"
+      ],
+      "run_at": "document_end"
+    }
+  ]
+}
